@@ -1,0 +1,23 @@
+# Node
+node_modules
+npm-debug.log*
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Build outputs
+dist
+build
+.vite
+.next
+
+# Env / OS
+.env
+.env.local
+.DS_Store
+*.log
+
+# Editor
+.idea
+.vscode
+
