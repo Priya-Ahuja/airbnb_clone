@@ -12,11 +12,15 @@ Lightweight scaffold for an Airbnb-style web app. Version one targets guest brow
 cd frontend
 npm install
 npm run dev
+# Tests
+npm test
 
 # Backend
 cd backend
 npm install
 npm run dev
+# Tests
+npm test
 ```
 
 ## Env
@@ -28,5 +32,7 @@ JWT_SECRET=dev-secret
 
 ## Scripts (from each package)
 - Frontend: `npm run dev` (Vite)
+- Frontend tests: `npm test` (Vitest + React Testing Library)
 - Backend: `npm run dev` (nodemon), `npm start`
+- Backend tests: `npm test` (Jest + supertest)
 
