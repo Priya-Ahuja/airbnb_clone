@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export default function Signup() {
   const [form, setForm] = useState({ name: '', email: '', password: '', role: 'guest' });
+  const { t } = useTranslation();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -17,10 +19,10 @@ export default function Signup() {
 
   return (
     <section className="card">
-      <h1>Sign Up</h1>
+      <h1>{t('signup.title')}</h1>
       <form onSubmit={handleSubmit} className="form">
         <label>
-          Name
+          {t('signup.name')}
           <input
             name="name"
             type="text"
@@ -30,7 +32,7 @@ export default function Signup() {
           />
         </label>
         <label>
-          Email
+          {t('signup.email')}
           <input
             name="email"
             type="email"
@@ -40,7 +42,7 @@ export default function Signup() {
           />
         </label>
         <label>
-          Password
+          {t('signup.password')}
           <input
             name="password"
             type="password"
@@ -51,16 +53,16 @@ export default function Signup() {
           />
         </label>
         <label>
-          Role
+          {t('signup.role')}
           <select name="role" value={form.role} onChange={handleChange}>
-            <option value="guest">Guest</option>
-            <option value="host">Host</option>
+            <option value="guest">{t('signup.roles.guest')}</option>
+            <option value="host">{t('signup.roles.host')}</option>
           </select>
         </label>
-        <button type="submit">Create account</button>
+        <button type="submit">{t('signup.submit')}</button>
       </form>
       <p className="helper">
-        Already have an account? <Link to="/login">Login</Link>
+        {t('signup.helper')} <Link to="/login">{t('signup.helperCta')}</Link>
       </p>
     </section>
   );

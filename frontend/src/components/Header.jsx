@@ -1,22 +1,24 @@
 import { Link, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const links = [
-  { to: '/login', label: 'Login' },
-  { to: '/signup', label: 'Sign Up' },
+  { to: '/login', key: 'nav.login' },
+  { to: '/signup', key: 'nav.signup' },
 ];
 
 export default function Header() {
   const { pathname } = useLocation();
+  const { t } = useTranslation();
 
   return (
     <header className="header">
-      <div className="brand">Airbnb Clone</div>
+      <div className="brand">{t('brand')}</div>
       <nav>
         <ul className="nav">
           {links.map((link) => (
             <li key={link.to}>
               <Link className={pathname === link.to ? 'active' : ''} to={link.to}>
-                {link.label}
+                {t(link.key)}
               </Link>
             </li>
           ))}

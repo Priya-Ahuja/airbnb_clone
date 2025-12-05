@@ -36,3 +36,7 @@ JWT_SECRET=dev-secret
 - Backend: `npm run dev` (nodemon), `npm start`
 - Backend tests: `npm test` (Jest + supertest)
 
+## i18n
+- Frontend uses `react-i18next` with a default English bundle in `src/i18n.js`.
+- Importing `./i18n` in `src/main.jsx` wires translations across components.
+
