@@ -7,6 +7,7 @@ function App() {
   return (
     <div className="app">
       <Header />
+      <div><Hi></Hi></div>
       <main className="container">
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
