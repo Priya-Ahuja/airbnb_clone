@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' });
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -14,7 +15,7 @@ export default function Login() {
   const handleSubmit = (e) => {
     e.preventDefault();
     // TODO: wire to backend auth endpoint
-    alert(`Login attempt for ${form.email}`);
+    navigate('/listings');
   };
 
   return (
